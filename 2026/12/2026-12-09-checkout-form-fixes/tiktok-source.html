@@ -1,0 +1,178 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="project/tokens.css">
+<link rel="stylesheet" href="project/kit/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ccc}
+.fx-canvas{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Montserrat,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;margin-bottom:20px}
+.g-tint{background-color:#fbe9e6;background-image:radial-gradient(#e6b3ac 2.2px,transparent 2.6px);background-size:36px 36px}
+.g-red{background:var(--red);color:#fff}
+.kick{position:absolute;left:90px;top:236px;font:600 26px/1 "IBM Plex Mono",monospace;letter-spacing:.06em;color:var(--red);display:flex;gap:18px;align-items:center}
+.kick b{background:var(--red);color:#fff;padding:8px 14px;font-weight:600}
+.head{position:absolute;left:90px;right:90px;top:300px;font:900 96px/.96 Montserrat;letter-spacing:-.035em}
+.head .r{color:var(--red)}
+.phone{position:absolute;left:200px;width:680px;top:640px;height:900px;background:#fff;border:5px solid var(--ink);border-radius:64px;overflow:hidden}
+.phone .notch{position:absolute;left:50%;top:18px;width:150px;height:34px;margin-left:-75px;background:var(--ink);border-radius:20px}
+.scr{position:absolute;left:44px;right:44px;top:86px;bottom:0}
+.bar{display:flex;justify-content:space-between;align-items:center;font:700 26px/1 Montserrat;margin-bottom:28px}
+.bar span{font:500 20px/1 "IBM Plex Mono",monospace;color:var(--muted)}
+.f{margin-bottom:16px}
+.f label{display:block;font:600 20px/1 Montserrat;color:var(--muted);margin-bottom:8px}
+.f i{display:block;height:52px;border:3px solid var(--stone-deep);border-radius:10px;font:500 24px/46px Montserrat;font-style:normal;padding:0 16px;color:var(--ink)}
+.f.cut label,.f.cut i{opacity:.35}
+.f.cut{position:relative}
+.f.cut::after{content:"";position:absolute;left:-8px;right:-8px;top:46px;height:7px;background:var(--red);transform:rotate(-2deg);border-radius:4px}
+.f.err i{border-color:var(--red)}
+.f.err em{display:block;font:600 20px/1.2 Montserrat;font-style:normal;color:var(--red);margin-top:8px}
+.f.ok i{border-color:#1d8a4e;position:relative}
+.f.ok i::after{content:"\2713";position:absolute;right:16px;top:0;color:#1d8a4e;font-weight:800}
+.btn{height:76px;border-radius:12px;background:var(--red);color:#fff;font:800 28px/76px Montserrat;text-align:center;margin-top:14px}
+.btn.out{background:#fff;color:var(--ink);border:3px solid var(--ink);line-height:70px}
+.tiny{font:500 21px/1.4 Montserrat;color:var(--muted);text-align:center;margin-top:16px}
+.note{position:absolute;font:700 50px/1 Caveat;color:var(--red);transform:rotate(-5deg);white-space:nowrap}
+.sk{position:absolute;overflow:visible;pointer-events:none}
+.sk path{fill:none;stroke:var(--red);stroke-width:7px;stroke-linecap:round;stroke-linejoin:round}
+.src{position:absolute;left:90px;right:90px;top:1574px;font:500 23px/1.35 Montserrat;color:var(--muted)}
+.foot{position:absolute;left:90px;right:90px;top:1460px;display:flex;justify-content:space-between;align-items:center}
+.foot img{height:58px}
+.cnt{font:600 24px/1 "IBM Plex Mono",monospace;color:var(--muted)}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}
+.keys s{text-decoration:none;display:block;height:74px;background:#eee9e3;border-radius:10px;font:600 34px/74px Montserrat;text-align:center}
+.lane{position:absolute;left:90px;right:90px;bottom:400px}
+</style></head><body>
+
+<!-- 1 cover -->
+<section class="fx-canvas g-tint">
+  <div class="kick"><b>WEB DESIGN</b> CHECKOUT AND ENQUIRY FORMS</div>
+  <h1 class="head" style="font-size:118px"><span class="r">17%</span> of shoppers quit a checkout that felt too&nbsp;long</h1>
+  <div class="phone" style="top:960px;height:760px;left:470px;width:560px;transform:rotate(5deg)">
+    <div class="notch"></div>
+    <div class="scr">
+      <div class="bar">Checkout <span>step 1 of 4</span></div>
+      <div class="f"><label>First name</label><i></i></div>
+      <div class="f"><label>Last name</label><i></i></div>
+      <div class="f"><label>Email</label><i></i></div>
+      <div class="f"><label>Confirm email</label><i></i></div>
+      <div class="f"><label>Date of birth</label><i></i></div>
+      <div class="f"><label>Fax</label><i></i></div>
+      <div class="f"><label>Job title</label><i></i></div>
+    </div>
+  </div>
+  <div class="note" style="left:80px;top:990px;font-size:56px">7 fields and<br>still on step 1</div>
+  <svg class="sk" style="left:230px;top:1110px;width:260px;height:140px" viewBox="0 0 260 140"><path d="M10 20 C 90 30, 170 60, 230 120 M 230 120 L 196 116 M 230 120 L 226 86"/></svg>
+  <div class="src" style="top:1270px;left:90px;right:660px;font-size:22px">Source: Baymard Institute, cart abandonment research, 2026 (survey of US online shoppers)</div>
+  <div class="foot" style="top:1430px;right:660px;flex-direction:column;align-items:flex-start;gap:22px"><img src="assets/logo-ink.svg"><span class="cnt">5 FIXES, SWIPE</span></div>
+</section>
+
+<!-- 2 -->
+<section class="fx-canvas g-tint">
+  <div class="kick"><b>FIX 01</b> FORM FIELDS</div>
+  <h1 class="head">Cut every field you never <span class="r">use</span></h1>
+  <div class="phone" style="top:600px;height:800px">
+    <div class="notch"></div>
+    <div class="scr">
+      <div class="bar">Your details <span>yourbrand.ae</span></div>
+      <div class="f"><label>Full name</label><i>Sara Khan</i></div>
+      <div class="f"><label>Email</label><i>sara@yourmail.ae</i></div>
+      <div class="f cut"><label>Confirm email</label><i></i></div>
+      <div class="f cut"><label>Date of birth</label><i></i></div>
+      <div class="f cut"><label>Fax</label><i></i></div>
+      <div class="f cut"><label>Job title</label><i></i></div>
+      <div class="btn">Continue</div>
+    </div>
+  </div>
+  <div class="note" style="left:90px;top:1430px">nobody reads it? delete it</div>
+  <span class="cnt" style="position:absolute;right:90px;top:236px">02 / 07</span>
+</section>
+
+<!-- 3 -->
+<section class="fx-canvas g-tint">
+  <div class="kick"><b>FIX 02</b> ACCOUNTS</div>
+  <h1 class="head">Let people pay as a <span class="r">guest</span></h1>
+  <div class="phone" style="height:760px;top:700px">
+    <div class="notch"></div>
+    <div class="scr" style="top:120px">
+      <div class="bar">How would you like to check out?</div>
+      <div class="btn" style="margin-top:50px">Continue as guest</div>
+      <div class="btn out">Sign in</div>
+      <div class="tiny">You can save your details<br>after you pay.</div>
+      <div class="f" style="margin-top:40px"><label>Email for your receipt</label><i>sara@yourmail.ae</i></div>
+    </div>
+  </div>
+  <div class="note" style="right:90px;top:1480px">account? optional.</div>
+  <svg class="sk" style="left:205px;top:900px;width:670px;height:120px" viewBox="0 0 780 150" preserveAspectRatio="none"><path d="M390 8 C 180 4, 40 30, 40 75 C 40 125, 220 144, 400 142 C 600 140, 745 120, 742 72 C 739 26, 560 6, 330 14"/></svg>
+  <span class="cnt" style="position:absolute;right:90px;top:236px">03 / 07</span>
+</section>
+
+<!-- 4 -->
+<section class="fx-canvas g-tint">
+  <div class="kick"><b>FIX 03</b> ERRORS</div>
+  <h1 class="head">Flag mistakes while they <span class="r">type</span></h1>
+  <div class="phone" style="height:780px">
+    <div class="notch"></div>
+    <div class="scr">
+      <div class="bar">Book a viewing <span>yourbrand.ae</span></div>
+      <div class="f ok"><label>Full name</label><i>Omar Haddad</i></div>
+      <div class="f err"><label>Email</label><i>omar.haddad@</i><em>This email looks incomplete</em></div>
+      <div class="f ok"><label>Mobile</label><i>050 123 4567</i></div>
+      <div class="f"><label>Preferred day</label><i>Saturday</i></div>
+      <div class="btn">Request viewing</div>
+    </div>
+  </div>
+  <div class="note" style="left:90px;top:1450px">not after they press send</div>
+  <svg class="sk" style="left:60px;top:880px;width:170px;height:120px" viewBox="0 0 170 120"><path d="M10 100 C 60 90, 110 60, 150 18 M 150 18 L 118 26 M 150 18 L 150 52"/></svg>
+  <span class="cnt" style="position:absolute;right:90px;top:236px">04 / 07</span>
+</section>
+
+<!-- 5 -->
+<section class="fx-canvas g-tint">
+  <div class="kick"><b>FIX 04</b> MOBILE</div>
+  <h1 class="head">Show the right keyboard on a <span class="r">phone</span></h1>
+  <div class="phone" style="top:700px;height:660px">
+    <div class="notch"></div>
+    <div class="scr">
+      <div class="bar">Request a call back <span>yourbrand.ae</span></div>
+      <div class="f"><label>Mobile number</label><i style="border-color:var(--red)">050 12|</i></div>
+      <div class="keys"><s>1</s><s>2</s><s>3</s><s>4</s><s>5</s><s>6</s><s>7</s><s>8</s><s>9</s><s>+</s><s>0</s><s>&#9003;</s></div>
+    </div>
+  </div>
+  <div class="note" style="right:90px;top:600px;transform:rotate(-4deg)">number field, number pad</div><span class="cnt" style="position:absolute;right:90px;top:236px">05 / 07</span>
+  <div class="src" style="top:1400px;font-size:28px;color:var(--ink)">Set each field's input type and autofill, so phones offer the right keys and saved details.</div>
+</section>
+
+<!-- 6 -->
+<section class="fx-canvas g-tint">
+  <div class="kick"><b>FIX 05</b> REASSURANCE</div>
+  <h1 class="head">Say what happens after they <span class="r">press send</span></h1>
+  <div class="phone" style="height:720px">
+    <div class="notch"></div>
+    <div class="scr">
+      <div class="bar">Get a quote <span>yourbrand.ae</span></div>
+      <div class="f"><label>Name</label><i>Lina Saeed</i></div>
+      <div class="f"><label>Mobile</label><i>055 987 6543</i></div>
+      <div class="f"><label>What do you need?</label><i>Office fit-out, 2 floors</i></div>
+      <div class="btn">Send enquiry</div>
+      <div class="tiny" style="color:var(--ink);font-weight:600">A specialist calls you within<br>1 working day. No spam.</div>
+    </div>
+  </div>
+  <svg class="sk" style="left:215px;top:1150px;width:650px;height:110px" viewBox="0 0 660 110"><path d="M330 6 C 140 2, 20 22, 22 55 C 24 92, 180 106, 340 104 C 520 102, 640 86, 636 52 C 632 20, 480 4, 290 12"/></svg>
+  <div class="note" style="left:90px;top:1420px">no surprises, more sends</div>
+  <span class="cnt" style="position:absolute;right:90px;top:236px">06 / 07</span>
+</section>
+
+<!-- 7 CTA -->
+<section class="fx-canvas g-red">
+  <div class="kick" style="color:#fff"><b style="background:#fff;color:var(--red)">SAVE THIS</b> 5 FORM FIXES</div>
+  <h1 class="head" style="color:#fff">Test your own form on a phone today</h1>
+  <div style="position:absolute;left:90px;right:90px;top:720px;display:grid;gap:0">
+    <div style="display:grid;grid-template-columns:110px 1fr;align-items:center;border-top:3px solid rgba(255,255,255,.5);padding:30px 0;font:700 44px/1.1 Montserrat"><b style="font:500 34px/1 'IBM Plex Mono'">01</b>Cut unused fields</div>
+    <div style="display:grid;grid-template-columns:110px 1fr;align-items:center;border-top:3px solid rgba(255,255,255,.5);padding:30px 0;font:700 44px/1.1 Montserrat"><b style="font:500 34px/1 'IBM Plex Mono'">02</b>Allow guest checkout</div>
+    <div style="display:grid;grid-template-columns:110px 1fr;align-items:center;border-top:3px solid rgba(255,255,255,.5);padding:30px 0;font:700 44px/1.1 Montserrat"><b style="font:500 34px/1 'IBM Plex Mono'">03</b>Flag errors as they type</div>
+    <div style="display:grid;grid-template-columns:110px 1fr;align-items:center;border-top:3px solid rgba(255,255,255,.5);padding:30px 0;font:700 44px/1.1 Montserrat"><b style="font:500 34px/1 'IBM Plex Mono'">04</b>Right keyboard on phones</div>
+    <div style="display:grid;grid-template-columns:110px 1fr;align-items:center;border-top:3px solid rgba(255,255,255,.5);border-bottom:3px solid rgba(255,255,255,.5);padding:30px 0;font:700 44px/1.1 Montserrat"><b style="font:500 34px/1 'IBM Plex Mono'">05</b>Say what happens next</div>
+  </div>
+  <div style="position:absolute;left:90px;top:1360px;font:600 32px/1.3 Montserrat">Free website audit at<br><b style="font-weight:800;font-size:40px">fitchtechnologies.com</b></div>
+  <div class="foot" style="top:1460px;justify-content:flex-end"><img src="assets/logo-white.svg"></div>
+</section>
+</body></html>
