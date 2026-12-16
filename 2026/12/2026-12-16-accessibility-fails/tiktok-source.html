@@ -1,0 +1,143 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="project/tokens.css">
+<link rel="stylesheet" href="project/kit/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#999}
+.fx-canvas{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Montserrat,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.g-cool{background:#e9ecf0;background-image:linear-gradient(#dfe3e8 2px,transparent 2px),linear-gradient(90deg,#dfe3e8 2px,transparent 2px);background-size:60px 60px}
+.g-red{background:radial-gradient(120% 80% at 20% 10%,#e8382b,#b81f14);color:#fff}
+.kick{position:absolute;left:90px;top:236px;font:600 26px/1 "IBM Plex Mono",monospace;letter-spacing:.04em;color:var(--red);display:flex;gap:16px;align-items:center}
+.kick b{background:var(--red);color:#fff;padding:9px 14px;font-weight:600}
+.head{position:absolute;left:90px;right:90px;top:300px;font:900 92px/.98 Montserrat;letter-spacing:-.035em}
+.head .r{color:var(--red)}
+.panel{position:absolute;left:90px;right:90px;background:#fff;border-radius:28px;box-shadow:0 2px 0 #d5d9df,0 30px 60px -20px rgba(17,17,17,.25);padding:44px 48px}
+.ptop{display:flex;justify-content:space-between;align-items:center;font:600 22px/1 "IBM Plex Mono",monospace;color:var(--muted);padding-bottom:26px;border-bottom:2px solid #eceef1;margin-bottom:32px}
+.dots{display:flex;gap:10px}.dots i{width:16px;height:16px;border-radius:50%;background:#d9dde2;display:block}
+.row{display:flex;gap:28px;align-items:center;margin-bottom:30px}
+.row:last-child{margin-bottom:0}
+.tag{flex:none;width:132px;text-align:center;font:700 24px/1 "IBM Plex Mono",monospace;padding:14px 0;border-radius:10px}
+.tag.fail{background:var(--red-tint);color:var(--red-deep)}
+.tag.pass{background:#e2f3e8;color:#16683a}
+.demo{flex:1}
+.btnx{display:inline-block;padding:26px 44px;border-radius:14px;font:800 34px/1 Montserrat}
+.meta{font:500 22px/1.3 "IBM Plex Mono",monospace;color:var(--muted);margin-top:12px}
+.code{font:500 27px/1.45 "IBM Plex Mono",monospace;background:#f4f5f7;border-radius:12px;padding:18px 22px;color:#111}
+.code s{text-decoration:none;color:var(--red-deep);background:#fde7e4;padding:0 4px}
+.code u{text-decoration:none;color:#16683a;background:#e2f3e8;padding:0 4px}
+.field{height:84px;border:3px solid #c9ced6;border-radius:12px;font:500 30px/78px Montserrat;padding:0 22px;color:#b0b5bd}
+.lab{font:700 26px/1 Montserrat;margin-bottom:12px;color:#111}
+.field.ok{border-color:#111;color:#111}
+.icons{display:flex;gap:18px}
+.ic{width:92px;height:92px;border-radius:50%;border:3px solid #111;display:flex;align-items:center;justify-content:center}
+.ic svg{width:44px;height:44px}
+.img{height:200px;border-radius:14px;background:url(assets/footage.jpg) center/cover;margin-bottom:18px}
+.note{position:absolute;font:700 54px/1 Caveat;color:var(--red);transform:rotate(-4deg);white-space:nowrap}
+.why{position:absolute;left:90px;right:90px;font:500 34px/1.38 Montserrat;color:#2a2a2a}
+.why b{font-weight:800;color:var(--ink)}
+.foot{position:absolute;left:90px;right:90px;top:1460px;display:flex;justify-content:space-between;align-items:center}
+.foot img{height:58px}
+.cnt{font:600 24px/1 "IBM Plex Mono",monospace;color:var(--muted)}
+.src{position:absolute;left:90px;right:90px;top:1550px;font:500 22px/1.35 Montserrat;color:var(--muted)}
+/* cover */
+.mega{position:absolute;left:70px;top:330px;font:900 300px/.82 Montserrat;letter-spacing:-.055em;color:var(--red)}
+.strip{position:absolute;left:0;right:0;top:880px;height:420px;background:url(assets/footage.jpg) center/cover}
+.strip::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,17,17,.0),rgba(17,17,17,.35))}
+.scan{position:absolute;border:5px solid var(--red);border-radius:10px}
+.scan span{position:absolute;left:-5px;top:-50px;background:var(--red);color:#fff;font:600 22px/1 "IBM Plex Mono",monospace;padding:10px 12px;white-space:nowrap}
+</style></head><body>
+
+<!-- 1 COVER -->
+<div class="fx-canvas g-cool">
+  <div class="kick"><b>WEB DESIGN</b>ACCESSIBILITY CHECK</div>
+  <div class="mega">95.9%</div>
+  <div class="head" style="top:600px;font-size:66px;line-height:1.04">of the top 1 million home pages <span class="r">fail basic accessibility checks.</span></div>
+  <div class="strip"></div>
+  <div class="scan" style="left:150px;top:960px;width:330px;height:150px"><span>LOW CONTRAST</span></div>
+  <div class="scan" style="left:560px;top:1080px;width:340px;height:150px"><span>NO LABEL</span></div>
+  <div class="foot" style="top:1370px"><img src="assets/logo-ink.svg"><span class="cnt">5 FIXES, SWIPE</span></div>
+  <div class="src" style="top:1460px">Source: WebAIM Million 2026, automated scan of the top 1,000,000 home pages (February 2026).</div>
+</div>
+
+<!-- 2 CONTRAST -->
+<div class="fx-canvas g-cool">
+  <div class="kick"><b>FIX 01</b>ON 83.9% OF HOME PAGES</div>
+  <div class="head">Low contrast text</div>
+  <div class="panel" style="top:540px">
+    <div class="ptop"><span class="dots"><i></i><i></i><i></i></span><span>contrast check</span></div>
+    <div class="row"><div class="tag fail">FAIL</div><div class="demo"><span class="btnx" style="background:#fff;color:#b4b4b4;border:3px solid #e4e4e4">Book a visit</span><div class="meta">#b4b4b4 on white = 2.1 : 1</div></div></div>
+    <div class="row"><div class="tag pass">PASS</div><div class="demo"><span class="btnx" style="background:#fff;color:#111;border:3px solid #111">Book a visit</span><div class="meta">#111111 on white = 18.9 : 1</div></div></div>
+  </div>
+  <div class="why" style="top:1060px">Aim for at least <b>4.5 : 1</b> for body text (WCAG AA). Pale grey on white looks elegant and reads badly on a phone in the sun.</div>
+  <div class="note" style="left:600px;top:1300px">check every button</div>
+  <div class="foot"><img src="assets/logo-ink.svg"><span class="cnt">02 / 07</span></div>
+</div>
+
+<!-- 3 ALT -->
+<div class="fx-canvas g-cool">
+  <div class="kick"><b>FIX 02</b>ON 53.1% OF HOME PAGES</div>
+  <div class="head">Images with no alt text</div>
+  <div class="panel" style="top:540px">
+    <div class="ptop"><span class="dots"><i></i><i></i><i></i></span><span>image audit</span></div>
+    <div class="img"></div>
+    <div class="row"><div class="tag fail">FAIL</div><div class="demo code">&lt;img src="hero.jpg"&gt; <s>no alt</s></div></div>
+    <div class="row"><div class="tag pass">PASS</div><div class="demo code">&lt;img src="hero.jpg"<br><u>alt="Hands typing on a laptop"</u>&gt;</div></div>
+  </div>
+  <div class="why" style="top:1250px">Describe what the image shows and why it is there. Screen readers read it aloud, and search engines read it too.</div>
+  <div class="foot"><img src="assets/logo-ink.svg"><span class="cnt">03 / 07</span></div>
+</div>
+
+<!-- 4 LABELS -->
+<div class="fx-canvas g-cool">
+  <div class="kick"><b>FIX 03</b>ON 51% OF HOME PAGES</div>
+  <div class="head">Form fields with no label</div>
+  <div class="panel" style="top:540px">
+    <div class="ptop"><span class="dots"><i></i><i></i><i></i></span><span>enquiry form</span></div>
+    <div class="row"><div class="tag fail">FAIL</div><div class="demo"><div class="field">Your mobile...</div></div></div>
+    <div class="row"><div class="tag pass">PASS</div><div class="demo"><div class="lab">Mobile number</div><div class="field ok">+971 5X XXX XXXX</div></div></div>
+  </div>
+  <div class="why" style="top:1020px">Placeholder text vanishes the moment someone types. A visible label tells every visitor, and every screen reader, what the box is for.</div>
+  <div class="note" style="left:560px;top:1300px">fewer lost enquiries</div>
+  <div class="foot"><img src="assets/logo-ink.svg"><span class="cnt">04 / 07</span></div>
+</div>
+
+<!-- 5 EMPTY LINKS -->
+<div class="fx-canvas g-cool">
+  <div class="kick"><b>FIX 04</b>EMPTY LINKS 46.3%, BUTTONS 30.6%</div>
+  <div class="head">Icons that say nothing</div>
+  <div class="panel" style="top:540px">
+    <div class="ptop"><span class="dots"><i></i><i></i><i></i></span><span>screen reader hears</span></div>
+    <div class="row"><div class="tag fail">FAIL</div><div class="demo"><div class="icons">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="#111" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></div>
+      <div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" stroke="#111" stroke-width="2.4" fill="none"/><path d="M16 16l5 5" stroke="#111" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+    </div><div class="meta">"button", "link"</div></div></div>
+    <div class="row"><div class="tag pass">PASS</div><div class="demo code">aria-label=<u>"Open menu"</u><br>aria-label=<u>"Search the site"</u></div></div>
+  </div>
+  <div class="why" style="top:1080px">Every icon button and image link needs a name. Add visible text or an aria-label so it is announced properly.</div>
+  <div class="foot"><img src="assets/logo-ink.svg"><span class="cnt">05 / 07</span></div>
+</div>
+
+<!-- 6 LANGUAGE -->
+<div class="fx-canvas g-cool">
+  <div class="kick"><b>FIX 05</b>ON 13.5% OF HOME PAGES</div>
+  <div class="head">No page language set</div>
+  <div class="panel" style="top:540px">
+    <div class="ptop"><span class="dots"><i></i><i></i><i></i></span><span>page source</span></div>
+    <div class="row"><div class="tag fail">FAIL</div><div class="demo code">&lt;html&gt;</div></div>
+    <div class="row"><div class="tag pass">PASS</div><div class="demo code">&lt;html <u>lang="en"</u>&gt;<br>&lt;html <u>lang="ar" dir="rtl"</u>&gt;</div></div>
+  </div>
+  <div class="why" style="top:1010px">One attribute tells browsers and screen readers how to pronounce the page. Bilingual UAE sites need it set on <b>both</b> the English and Arabic versions.</div>
+  <div class="note" style="left:520px;top:1300px">a two-minute fix</div>
+  <div class="foot"><img src="assets/logo-ink.svg"><span class="cnt">06 / 07</span></div>
+</div>
+
+<!-- 7 CLOSE -->
+<div class="fx-canvas g-red">
+  <div class="kick" style="color:#fff"><b style="background:#fff;color:var(--red)">TAKEAWAY</b></div>
+  <div class="head" style="font-size:104px;top:310px">Fix contrast, labels and alt text first.</div>
+  <div class="why" style="top:760px;color:#fff">They are the three most common failures, and they are quick wins for every visitor, not only people using assistive tech.</div>
+  <div class="why" style="top:1080px;color:#fff;font-weight:700">Free website audit from Fitch Technologies:<br>fitchtechnologies.com</div>
+  <div class="foot"><img src="assets/logo-white.svg"><span class="cnt" style="color:#fff">07 / 07</span></div>
+</div>
+</body></html>
