@@ -1,0 +1,178 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+/*FONTS*/
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#f3f5f7}
+body{font-family:Mukta,sans-serif;color:#111111;-webkit-font-smoothing:antialiased}
+#stage{position:absolute;inset:0;overflow:hidden;
+ background:radial-gradient(ellipse 80% 60% at 50% 42%,#ffffff 0%,#f2f4f6 55%,#e6eaee 100%)}
+#lines{position:absolute;inset:0;opacity:.3;
+ background-image:repeating-linear-gradient(0deg,rgba(17,17,17,.035) 0 1px,transparent 1px 44px)}
+.abs{position:absolute;will-change:transform,opacity}
+.cap{left:90px;width:900px;font-weight:800;font-size:78px;line-height:1.02;letter-spacing:-2px}
+.cap .w{display:inline-block;margin-right:20px}
+.red{color:#DA291C}
+#num{left:0;width:1080px;text-align:center;font-weight:800;font-size:300px;line-height:1;letter-spacing:-12px;color:#DA291C;transform-origin:50% 50%}
+#num .pc{font-size:170px;letter-spacing:-4px}
+#numsub{left:140px;width:800px;text-align:center;font-weight:500;font-size:32px;line-height:1.25;color:#33363b}
+#grid{left:354px;width:372px;display:grid;grid-template-columns:repeat(10,30px);gap:8px}
+#grid i{display:block;width:30px;height:30px;border-radius:7px;background:#dde2e7;box-shadow:inset 0 -2px 0 rgba(0,0,0,.05)}
+#grid i.on{background:#DA291C;box-shadow:0 6px 14px rgba(218,41,28,.28),inset 0 -2px 0 rgba(0,0,0,.12)}
+#src{left:90px;width:900px;text-align:center;font-weight:500;font-size:23px;color:#6b7078}
+#badge{width:170px;height:84px;border-radius:42px;background:#DA291C;color:#fff;font-weight:800;font-size:50px;
+ display:flex;align-items:center;justify-content:center;letter-spacing:-1px;box-shadow:0 14px 30px rgba(218,41,28,.3)}
+#badgesub{width:220px;text-align:center;font-weight:500;font-size:21px;line-height:1.2;color:#4a4e55}
+#rig{left:0;top:0;width:1080px;perspective:1600px}
+#rcpt{position:absolute;left:240px;width:600px;transform-style:preserve-3d;transform-origin:50% 0}
+#printer{position:absolute;left:-30px;top:0;width:660px;height:46px;border-radius:23px;background:linear-gradient(#2a2b2e,#111111);
+ box-shadow:0 18px 40px rgba(0,0,0,.25)}
+#printer:after{content:'';position:absolute;left:40px;right:40px;top:20px;height:6px;border-radius:3px;background:#000}
+#paperclip{position:absolute;left:0;top:24px;width:600px;overflow:hidden}
+#paper{position:relative;width:600px;background:#fff;padding:46px 48px 64px;
+ box-shadow:0 2px 0 rgba(0,0,0,.04),0 24px 50px rgba(17,17,17,.12),0 60px 90px rgba(17,17,17,.08)}
+#paper:after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:18px;
+ background:linear-gradient(135deg,#fff 50%,transparent 50%) 0 0/24px 18px,linear-gradient(225deg,#fff 50%,transparent 50%) 0 0/24px 18px;
+ transform:translateY(17px)}
+.kick{font-weight:700;font-size:24px;letter-spacing:4px;color:#6b7078}
+.dash{border-top:3px dashed #cfd4da;margin:22px 0}
+.row{display:flex;align-items:center;height:76px}
+.box{width:40px;height:40px;border:3px solid #111;border-radius:8px;margin-right:22px;position:relative;flex:none}
+.box svg{position:absolute;left:-6px;top:-12px;overflow:visible}
+.lab{font-weight:700;font-size:38px;letter-spacing:-.5px;flex:none}
+.lead{flex:1;border-bottom:3px dotted #c4c9cf;margin:0 16px;transform:translateY(8px)}
+.bar{width:90px;height:22px;border-radius:11px;background:#DA291C;transform-origin:0 50%}
+.tot{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:36px}
+.tot b{font-size:56px;color:#DA291C;letter-spacing:-1px}
+#glare{position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.0) 40%,rgba(255,255,255,.85) 50%,rgba(255,255,255,0) 60%,transparent 65%);mix-blend-mode:normal}
+#floor{left:240px;width:600px;height:80px;border-radius:50%;background:radial-gradient(closest-side,rgba(17,17,17,.18),rgba(17,17,17,0))}
+.chip{height:76px;padding:0 30px;border-radius:38px;background:#111111;color:#fff;font-weight:700;font-size:30px;display:flex;align-items:center;white-space:nowrap;
+ box-shadow:0 16px 34px rgba(17,17,17,.22)}
+.chip i{display:inline-block;width:14px;height:14px;border-radius:7px;background:#DA291C;margin-right:14px}
+#logo{left:340px;width:400px}
+#logo svg{width:400px;height:auto;display:block}
+#take{left:90px;width:900px;text-align:center;font-weight:800;font-size:80px;line-height:1.02;letter-spacing:-2px}
+#take .w{display:inline-block;margin:0 10px}
+#url{height:88px;padding:0 44px;border-radius:44px;background:#DA291C;color:#fff;font-weight:700;font-size:38px;display:flex;align-items:center;letter-spacing:.5px}
+</style></head>
+<body>
+<div id="stage"><div id="lines"></div>
+ <div id="cap1" class="abs cap"><span class="w">Only</span><span class="w red">35%</span><span class="w">see</span><span class="w">real</span><span class="w">returns</span></div>
+ <div id="cap2" class="abs cap"><span class="w">The</span><span class="w red">hidden</span><span class="w red">costs</span><span class="w">pile</span><span class="w">up</span></div>
+ <div id="cap3" class="abs cap"><span class="w">Track</span><span class="w">it.</span><span class="w red">Test</span><span class="w red">it.</span></div>
+ <div id="num" class="abs"><span id="nv">35</span><span class="pc">%</span></div>
+ <div id="numsub" class="abs">of software engineering leaders report significant returns on AI in software development</div>
+ <div id="grid" class="abs"></div>
+ <div id="src" class="abs">Source: Gartner, The Hidden Costs Undermining AI Coding ROI, 2 December 2026</div>
+ <div id="floor" class="abs"></div>
+ <div id="rig" class="abs"><div id="rcpt">
+  <div id="paperclip"><div id="paper">
+   <div class="kick">AI CODING RECEIPT</div>
+   <div class="dash"></div>
+   <div class="row"><div class="box"><svg width="56" height="56"><path class="tk" d="M6 28 L22 44 L52 6" fill="none" stroke="#DA291C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></div><div class="lab">Licences</div><div class="lead"></div><div class="bar"></div></div>
+   <div class="row"><div class="box"><svg width="56" height="56"><path class="tk" d="M6 28 L22 44 L52 6" fill="none" stroke="#DA291C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></div><div class="lab">Unused seats</div><div class="lead"></div><div class="bar"></div></div>
+   <div class="row"><div class="box"><svg width="56" height="56"><path class="tk" d="M6 28 L22 44 L52 6" fill="none" stroke="#DA291C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></div><div class="lab">Token usage</div><div class="lead"></div><div class="bar"></div></div>
+   <div class="row"><div class="box"><svg width="56" height="56"><path class="tk" d="M6 28 L22 44 L52 6" fill="none" stroke="#DA291C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></div><div class="lab">Rework</div><div class="lead"></div><div class="bar"></div></div>
+   <div class="dash"></div>
+   <div class="tot"><span>Real returns</span><b>35%</b></div>
+   <div id="glare"></div>
+  </div></div>
+  <div id="printer"></div>
+ </div></div>
+ <div id="c1" class="abs chip"><i></i>Spend per developer</div>
+ <div id="c2" class="abs chip"><i></i>Real usage</div>
+ <div id="c3" class="abs chip"><i></i>Test before you buy</div>
+ <div id="logo" class="abs"><!--LOGO--></div>
+ <div id="take" class="abs"><span class="w">Measure</span><span class="w">returns,</span><span class="w">not</span><span class="w red">lines</span><span class="w red">of</span><span class="w red">code.</span></div>
+ <div id="url" class="abs">fitchtechnologies.com</div>
+</div>
+<script>
+const W=1080,H=window.innerHeight>=1700?1920:1350, TALL=H===1920;
+const T1=2.609,T2=5.217,T3=7.826,END=11.0;
+const L=TALL?{cap:268,num:500,numsub:840,grid:990,src:1388,rc:540,rs:1.3,sh:0.17,floor:1330,chipY:1400,logo:640,take:860,url:1120}
+            :{cap:110,num:262,numsub:600,grid:730,src:1128,rc:290,rs:1.18,sh:0.22,floor:1000,chipY:1020,logo:330,take:560,url:860};
+const $=id=>document.getElementById(id);
+const g=$('grid');for(let i=0;i<100;i++){g.appendChild(document.createElement('i'))}
+const tiles=[...g.children];
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const p=(t,a,d)=>cl((t-a)/d);
+const expo=x=>x>=1?1:1-Math.pow(2,-10*x);
+const cubic=x=>1-Math.pow(1-x,3);
+const spring=x=>x<=0?0:1-Math.exp(-7*x)*Math.cos(11*x);
+const inout=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+function S(el,{x=0,y=0,s=1,o=1,r=0,extra=''}={}){el.style.transform=`translate(${x}px,${y}px) scale(${s}) rotate(${r}deg) ${extra}`;el.style.opacity=o}
+function place(el,left,top){el.style.left=left+'px';el.style.top=top+'px'}
+function words(el,tin,tout,stagger=.07){
+ [...el.querySelectorAll('.w')].forEach((w,i)=>{
+  const a=expo(p(tin===null?1:0,0,1)); // placeholder
+  const k=tin===null?1:expo(p(window.__t,tin+i*stagger,.55));
+  const q=tout===null?0:inout(p(window.__t,tout+i*.03,.35));
+  w.style.transform=`translateY(${(1-k)*60-q*50}px)`;w.style.opacity=Math.min(k,1-q);
+ })}
+// static layout
+['cap1','cap2','cap3'].forEach(id=>place($(id),90,L.cap));
+place($('num'),0,L.num);place($('numsub'),140,L.numsub);place($('grid'),354,L.grid);place($('src'),90,L.src);
+$('rcpt').style.top=L.rc+'px';place($('floor'),240,L.floor-40);
+place($('logo'),340,L.logo);place($('take'),90,L.take);
+const urlEl=$('url');
+function render(t){
+ window.__t=t;
+ // captions (cap1 visible from first frame)
+ words($('cap1'),-0.45,T1-0.3);
+ words($('cap2'),T1+0.05,T2-0.3);
+ words($('cap3'),T2+0.05,T3-0.3);
+ // number count: visible from frame 0, 12 -> 35
+ const c=expo(p(t,0,1.5));const v=Math.round(12+(35-12)*c);
+ $('nv').textContent=v;
+ tiles.forEach((el,i)=>el.classList.toggle('on',i<v));
+ // B1 -> B2 morph: number and grid lift away, badge appears
+ const m=inout(p(t,T1-0.25,0.6));
+ S($('num'),{y:-60*m,s:1-0.35*m,o:1-m});
+ S($('numsub'),{y:-40*m,o:1-m});
+ S($('src'),{y:-20*m,o:(1-m)});
+ tiles.forEach((el,i)=>{const r=Math.floor(i/10),cc=i%10;const d=(r*0.025+cc*0.012);const k=inout(p(t,T1-0.3+d,0.45));
+   el.style.transform=`translate(${(cc-4.5)*-20*k}px,${(-160-r*8)*k}px) scale(${1-0.7*k})`;el.style.opacity=1-k;});
+ S($('grid'),{s:0.96+0.04*expo(p(t,0,.6))});
+ // receipt prints
+ const pr=expo(p(t,T1+0.05,0.5));
+ const printer=$('printer');printer.style.transform=`translateY(${(1-pr)*-80}px)`;printer.style.opacity=pr*(1-cubic(p(t,T3,.45)));
+ const paper=$('paper');const ph=paper.offsetHeight+20;
+ const rev=cubic(p(t,T1+0.25,1.3));
+ $('paperclip').style.height=(ph*rev+2)+'px';
+ paper.style.transform=`translateY(${(rev-1)*ph}px)`;
+ [...document.querySelectorAll('.bar')].forEach((b,i)=>{b.style.transform=`scaleX(${expo(p(t,T1+0.55+i*0.18,0.5))})`});
+ // B3: 3D tilt, ticks, glare, chips
+ const tl=inout(p(t,T2-0.1,1.0));
+ const ex=cubic(p(t,T3,0.5));
+ $('rcpt').style.transform=`scale(${L.rs*(1-L.sh*tl)}) translateX(${-40*tl}px) rotateY(${-16*tl+6*ex}deg) rotateX(${7*tl}deg) translateZ(${40*tl}px) translateY(${-60*ex}px) scale(${1-0.08*ex})`;
+ $('rcpt').style.opacity=1-ex;
+ $('floor').style.opacity=(0.4+0.6*pr)*(1-ex)*cl(rev*1.5);$('floor').style.transform=`scaleX(${0.8+0.15*tl})`;
+ document.querySelectorAll('.tk').forEach((k,i)=>{k.style.strokeDasharray=1;k.style.strokeDashoffset=1-cubic(p(t,T2+0.25+i*0.16,0.35))});
+ const gl=p(t,T2+0.55,1.1);$('glare').style.transform=`translateX(${-700+1400*inout(gl)}px)`;$('glare').style.opacity=gl>0&&gl<1?1:0;
+ const chipX=[90,90+ (TALL?0:0)];
+ const chips=[$('c1'),$('c2'),$('c3')];
+ chips.forEach((el,i)=>{const k=spring(p(t,T2+0.5+i*0.17,1.0));const w=el.offsetWidth;
+   let left,top;
+   if(TALL){left=(1080-w)/2;top=L.chipY-130+i*-0+ i*0;}
+   left=[90,0,0][i];
+   // lay chips: row 1 two chips, row 2 one chip, centred
+   const ws=chips.map(c=>c.offsetWidth);
+   const row1=ws[0]+ws[1]+20;
+   if(i===0){left=(1080-row1)/2;top=L.chipY-48}
+   if(i===1){left=(1080-row1)/2+ws[0]+20;top=L.chipY-48}
+   if(i===2){left=(1080-ws[2])/2;top=L.chipY+44}
+   place(el,left,top);
+   S(el,{y:(1-k)*70-ex*40,s:0.85+0.15*k,o:cl(k*1.6)*(1-ex)});});
+ // end card
+ const lg=expo(p(t,T3+0.2,0.7));S($('logo'),{y:(1-lg)*50,o:lg});
+ [...$('take').querySelectorAll('.w')].forEach((w,i)=>{const k=expo(p(t,T3+0.35+i*0.07,0.55));w.style.transform=`translateY(${(1-k)*60}px)`;w.style.opacity=k});
+ const uk=spring(p(t,T3+0.75,0.9));const uw=urlEl.offsetWidth;place(urlEl,(1080-uw)/2,L.url);S(urlEl,{s:0.7+0.3*uk,o:cl(uk*1.5)});
+ // stage subtle drift
+ $('lines').style.transform=`translateY(${-t*6}px)`;
+}
+window.__seek=t=>render(t);
+window.__dur=END;
+document.fonts.ready.then(()=>{render(0);window.__ready=true});
+</script>
+</body></html>
