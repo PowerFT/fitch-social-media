@@ -1,0 +1,201 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Label every click</title>
+<link rel="stylesheet" href="project/tokens.css"><link rel="stylesheet" href="project/kit/fonts.css"><link rel="stylesheet" href="project/components/bundle.css">
+<style>
+body{margin:0;background:#888}
+.fx-canvas{margin:0 0 24px}
+.g-white{background:#fff;color:var(--ink)}
+/* luggage tag */
+.tw{position:absolute;--hole:var(--stone)}
+.tag{position:relative;display:inline-flex;align-items:center;gap:14px;background:#fff;color:var(--ink);font:600 26px/1 var(--font-mono);padding:18px 30px 18px 66px;white-space:nowrap;
+ clip-path:polygon(34px 0,100% 0,100% 100%,34px 100%,0 72%,0 28%)}
+.tag::before{content:"";position:absolute;left:22px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:var(--hole);box-shadow:inset 0 0 0 4px var(--stone-deep)}
+.tag.red{background:var(--red);color:#fff}
+.tag.ink{background:var(--ink);color:#fff}
+.tag.big{font-size:40px;padding:30px 46px 30px 96px;clip-path:polygon(50px 0,100% 0,100% 100%,50px 100%,0 72%,0 28%)}
+.tag.big::before{left:32px;width:28px;height:28px;margin-top:-14px}
+.tag b{font-weight:600;color:var(--red)}
+.tag.red b,.tag.ink b{color:#fff;opacity:.7}
+.str{position:absolute;overflow:visible}
+.str path{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round}
+.g-red .str path{stroke:#fff}
+.ph{position:absolute;left:0;top:0;width:1080px;height:830px;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.h56{font:800 58px/1.04 var(--font-sans);letter-spacing:-.015em}
+.b34{font:500 33px/1.36 var(--font-sans)}
+.src{font:500 22px/1.4 var(--font-sans);color:var(--muted)}
+.card{background:#fff;border-radius:var(--radius-sm);border:3px solid var(--ink)}
+.g-white .card{background:var(--paper)}
+.mono{font-family:var(--font-mono)}
+</style></head><body>
+
+<!-- 1 COVER -->
+<div class="fx-canvas g-paper">
+ <div class="ph ph-duo ph-torn"><img src="assets/photo-dubai-street.jpg" alt=""></div>
+ <div class="tw" style="left:70px;top:468px;--hole:#c46a62;transform:rotate(-7deg)"><span class="tag">google / cpc</span></div>
+ <div class="tw" style="left:330px;top:590px;--hole:#c46a62;transform:rotate(5deg)"><span class="tag">instagram / social</span></div>
+ <div class="tw" style="left:560px;top:420px;--hole:#c46a62;transform:rotate(-4deg)"><span class="tag">email / newsletter</span></div>
+ <div class="tw" style="left:740px;top:640px;--hole:#c46a62;transform:rotate(8deg)"><span class="tag red">(direct) ?</span></div>
+ <div class="fx-safe" style="top:868px">
+  <p class="fx-kicker">Digital marketing · 5 steps</p>
+  <p class="headline" style="margin-top:30px;font-size:80px;max-width:900px">Which channel sent last month's enquiries?</p>
+ </div>
+ <p class="sk-note sk-red" style="right:84px;top:874px;color:var(--red);font-size:42px;transform:rotate(-4deg)">no label, no credit</p>
+ <div class="fx-foot"><img class="fx-logo" src="assets/logo-ink.svg" alt="Fitch Technologies"><span class="fx-swipe">Swipe</span></div>
+</div>
+
+<!-- 2 STAT -->
+<div class="fx-canvas g-stone">
+ <div class="fx-safe">
+  <p class="fx-kicker">The measurement gap</p>
+  <div style="display:flex;align-items:flex-end;gap:40px;margin-top:40px">
+   <p class="mega" style="color:var(--red);font-size:330px">7%</p>
+   <p class="h56" style="font-size:46px;padding-bottom:18px;max-width:420px">of marketers say they have a fully unified measurement strategy</p>
+  </div>
+  <div id="grid" style="margin-top:56px;display:grid;grid-template-columns:repeat(10,1fr);gap:16px 14px"></div>
+  <p class="b34" style="margin-top:40px;font-size:30px;max-width:900px"><b style="color:var(--red)">42%</b> estimate over a fifth of their programmatic budget is wasted or underperforming.</p>
+  <p class="src" style="margin-top:auto">Source: StackAdapt, The State of Programmatic Advertising 2027, survey of 885 senior marketers in 13 countries, published October 2026.</p>
+ </div>
+ <div class="fx-foot" style="bottom:56px"><img class="fx-logo" src="assets/logo-ink.svg" alt="Fitch Technologies"><span class="fx-count">02 / 08</span></div>
+</div>
+
+<!-- 3 STEP 1 -->
+<div class="fx-canvas g-white">
+ <svg class="str" style="left:0;top:0" width="1080" height="400"><path d="M700,-10 C680,90 600,160 520,236"/></svg>
+ <div class="tw" style="left:480px;top:196px;--hole:#fff;transform:rotate(7deg);transform-origin:0 50%"><span class="tag big ink"><b>01</b> goal: enquiry</span></div>
+ <div class="fx-safe">
+  <p class="fx-kicker">Step 1 of 5</p>
+  <p class="h56" style="margin-top:250px;max-width:760px">Pick one conversion<br>that matters</p>
+  <p class="b34 c-muted" style="margin-top:24px;max-width:880px;color:var(--muted)">A sent enquiry form, a WhatsApp tap or a call. Count the same thing every month.</p>
+  <div style="display:flex;gap:28px;margin-top:56px">
+   <div class="card" style="flex:1;padding:44px 30px 48px">
+    <svg width="126" height="96" viewBox="0 0 84 64"><rect x="3" y="3" width="78" height="58" rx="6" fill="none" stroke="#111" stroke-width="6"/><path d="M6 8 L42 36 L78 8" fill="none" stroke="#da291c" stroke-width="6" stroke-linejoin="round"/></svg>
+    <p class="title" style="font-size:34px;margin-top:22px">Form sent</p></div>
+   <div class="card" style="flex:1;padding:44px 30px 48px">
+    <svg width="126" height="96" viewBox="0 0 84 64"><path d="M10 6 H74 a6 6 0 0 1 6 6 V42 a6 6 0 0 1 -6 6 H34 L16 60 V48 H10 a6 6 0 0 1 -6 -6 V12 a6 6 0 0 1 6 -6Z" fill="none" stroke="#111" stroke-width="6" stroke-linejoin="round"/><circle cx="26" cy="27" r="5" fill="#da291c"/><circle cx="42" cy="27" r="5" fill="#da291c"/><circle cx="58" cy="27" r="5" fill="#da291c"/></svg>
+    <p class="title" style="font-size:34px;margin-top:22px">WhatsApp tap</p></div>
+   <div class="card" style="flex:1;padding:44px 30px 48px">
+    <svg width="126" height="96" viewBox="0 0 84 64"><rect x="24" y="3" width="36" height="58" rx="7" fill="none" stroke="#111" stroke-width="6"/><circle cx="42" cy="50" r="4" fill="#da291c"/></svg>
+    <p class="title" style="font-size:34px;margin-top:22px">Call tap</p></div>
+  </div>
+ </div>
+ <p class="sk-note" style="right:96px;top:1080px;color:var(--red)">not page views</p>
+ <div class="fx-foot"><img class="fx-logo" src="assets/logo-ink.svg" alt="Fitch Technologies"><span class="fx-count">03 / 08</span></div>
+</div>
+
+<!-- 4 STEP 2 -->
+<div class="fx-canvas g-stone">
+ <svg class="str" style="left:0;top:0" width="1080" height="400"><path d="M250,-10 C270,90 320,150 380,232"/></svg>
+ <div class="tw" style="left:356px;top:196px;transform:rotate(-6deg);transform-origin:0 50%"><span class="tag big"><b>02</b> utm tags on</span></div>
+ <div class="fx-safe">
+  <p class="fx-kicker">Step 2 of 5</p>
+  <p class="h56" style="margin-top:250px;max-width:900px">Tag every link you share</p>
+  <p class="b34" style="margin-top:24px;max-width:900px;color:var(--muted)">Clicks from social apps often lose their source. UTM tags keep it, so GA4 stops filing them under Direct.</p>
+  <div style="position:relative;margin-top:60px;height:300px">
+   <div class="card" style="position:absolute;left:0;top:0;width:300px;padding:26px 28px;background:#fff">
+    <p class="mono" style="font-size:24px;color:var(--muted)">your link</p>
+    <svg width="120" height="60" viewBox="0 0 120 60" style="margin-top:12px"><rect x="4" y="14" width="62" height="32" rx="16" fill="none" stroke="#111" stroke-width="7"/><rect x="54" y="14" width="62" height="32" rx="16" fill="none" stroke="#da291c" stroke-width="7"/></svg>
+   </div>
+   <svg class="str" style="left:300px;top:0" width="200" height="300"><path d="M0,60 C80,60 90,30 170,26"/><path d="M0,70 C90,90 100,130 170,130"/><path d="M0,80 C80,130 90,230 170,234"/></svg>
+   <div class="tw" style="left:470px;top:-4px;transform:rotate(-2deg)"><span class="tag">source: <b>linkedin</b></span></div>
+   <div class="tw" style="left:470px;top:100px;transform:rotate(2deg)"><span class="tag">medium: <b>social</b></span></div>
+   <div class="tw" style="left:470px;top:204px;transform:rotate(-1deg)"><span class="tag">campaign: <b>january</b></span></div>
+  </div>
+ </div>
+ <div class="fx-foot"><img class="fx-logo" src="assets/logo-ink.svg" alt="Fitch Technologies"><span class="fx-count">04 / 08</span></div>
+</div>
+
+<!-- 5 STEP 3 -->
+<div class="fx-canvas g-white">
+ <svg class="str" style="left:0;top:0" width="1080" height="400"><path d="M700,-10 C680,90 600,160 520,236"/></svg>
+ <div class="tw" style="left:480px;top:196px;--hole:#fff;transform:rotate(7deg);transform-origin:0 50%"><span class="tag big red"><b>03</b> track taps</span></div>
+ <div class="fx-safe">
+  <p class="fx-kicker">Step 3 of 5</p>
+  <p class="h56" style="margin-top:250px;max-width:760px">Track the taps, not just the forms</p>
+  <p class="b34" style="margin-top:24px;max-width:600px;color:var(--muted)">Plenty of buyers skip the form. Mark WhatsApp and click-to-call taps as key events in GA4.</p>
+ </div>
+ <div style="position:absolute;right:86px;top:690px;width:300px;height:440px;border:6px solid var(--ink);border-radius:44px;background:var(--paper);padding:56px 24px 0">
+  <div style="height:16px;width:70%;background:var(--stone-deep);border-radius:8px"></div>
+  <div style="height:16px;width:90%;background:var(--stone);border-radius:8px;margin-top:16px"></div>
+  <div style="height:16px;width:60%;background:var(--stone);border-radius:8px;margin-top:16px"></div>
+  <div style="margin-top:44px;background:var(--ink);color:#fff;font:700 26px/1 var(--font-sans);padding:24px;border-radius:8px;text-align:center">WhatsApp us</div>
+  <div style="margin-top:20px;background:var(--red);color:#fff;font:700 26px/1 var(--font-sans);padding:24px;border-radius:8px;text-align:center">Call now</div>
+ </div>
+ <svg class="str" style="left:0;top:0" width="1080" height="1350"><path d="M694,945 C660,945 650,930 620,925"/><path d="M694,1040 C660,1040 650,1060 620,1068"/></svg>
+ <div class="tw" style="left:220px;top:896px;--hole:#fff;transform:rotate(-3deg)"><span class="tag ink">event: whatsapp_tap</span></div>
+ <div class="tw" style="left:290px;top:1040px;--hole:#fff;transform:rotate(3deg)"><span class="tag ink">event: call_tap</span></div>
+ <div class="fx-foot"><img class="fx-logo" src="assets/logo-ink.svg" alt="Fitch Technologies"><span class="fx-count">05 / 08</span></div>
+</div>
+
+<!-- 6 STEP 4 -->
+<div class="fx-canvas g-stone">
+ <svg class="str" style="left:0;top:0" width="1080" height="400"><path d="M250,-10 C270,90 320,150 380,232"/></svg>
+ <div class="tw" style="left:356px;top:196px;transform:rotate(-6deg);transform-origin:0 50%"><span class="tag big"><b>04</b> ask them</span></div>
+ <div class="fx-safe">
+  <p class="fx-kicker">Step 4 of 5</p>
+  <p class="h56" style="margin-top:250px;max-width:900px">Ask how they found you</p>
+  <p class="b34" style="margin-top:24px;max-width:900px;color:var(--muted)">One required question on your form, saved in your CRM. It catches what tracking misses.</p>
+  <div style="display:flex;gap:30px;align-items:center;margin-top:50px">
+   <div class="card" style="width:520px;padding:28px;background:#fff">
+    <p style="font:700 26px/1.2 var(--font-sans)">How did you hear about us?</p>
+    <div style="margin-top:18px;border:3px solid var(--stone-deep);border-radius:8px;font:500 24px/1 var(--font-sans)">
+     <p style="padding:16px 18px;color:var(--muted)">Google search</p>
+     <p style="padding:16px 18px;background:var(--red);color:#fff;font-weight:700">Instagram</p>
+     <p style="padding:16px 18px;color:var(--muted)">LinkedIn</p>
+     <p style="padding:16px 18px;color:var(--muted)">A friend</p>
+    </div>
+   </div>
+   <svg width="90" height="40" viewBox="0 0 90 40"><path d="M4 20 H76 M60 6 L80 20 L60 34" fill="none" stroke="#da291c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   <div class="card" style="flex:1;padding:26px;background:var(--ink);color:#fff;border-color:var(--ink)">
+    <p class="mono" style="font-size:20px;opacity:.7">CRM record</p>
+    <p style="font:700 26px/1.3 var(--font-sans);margin-top:12px">New enquiry</p>
+    <p class="mono" style="font-size:22px;margin-top:12px">source: <span style="color:var(--amber)">instagram</span></p>
+   </div>
+  </div>
+ </div>
+ <div class="fx-foot"><img class="fx-logo" src="assets/logo-ink.svg" alt="Fitch Technologies"><span class="fx-count">06 / 08</span></div>
+</div>
+
+<!-- 7 STEP 5 -->
+<div class="fx-canvas g-white">
+ <svg class="str" style="left:0;top:0" width="1080" height="400"><path d="M700,-10 C680,90 600,160 520,236"/></svg>
+ <div class="tw" style="left:480px;top:196px;--hole:#fff;transform:rotate(7deg);transform-origin:0 50%"><span class="tag big ink"><b>05</b> monthly view</span></div>
+ <div class="fx-safe">
+  <p class="fx-kicker">Step 5 of 5</p>
+  <p class="h56" style="margin-top:250px;max-width:900px">Review one report a month</p>
+  <p class="b34" style="margin-top:24px;max-width:900px;color:var(--muted)">Enquiries and cost per enquiry by channel. Then move budget towards what works.</p>
+  <div class="card" style="margin-top:44px;padding:30px 34px;background:var(--paper)">
+   <div style="display:flex;justify-content:space-between"><p style="font:700 24px/1 var(--font-sans)">Enquiries by channel</p><p class="mono" style="font-size:20px;color:var(--muted)">example only</p></div>
+   <div style="display:grid;grid-template-columns:220px 1fr;gap:28px 20px;align-items:center;margin-top:34px;font:600 28px/1 var(--font-sans)">
+    <span>Google Ads</span><div style="height:46px;width:78%;background:var(--ink)"></div>
+    <span>Instagram</span><div style="height:46px;width:56%;background:var(--ink)"></div>
+    <span>LinkedIn</span><div style="height:46px;width:40%;background:var(--ink)"></div>
+    <span style="color:var(--red)">Direct</span><div style="height:46px;width:12%;background:var(--red)"></div>
+   </div>
+  </div>
+ </div>
+ <p class="sk-note" style="right:110px;top:1110px;color:var(--red);font-size:40px">tag links, watch this</p>
+ <div class="fx-foot"><img class="fx-logo" src="assets/logo-ink.svg" alt="Fitch Technologies"><span class="fx-count">07 / 08</span></div>
+</div>
+
+<!-- 8 CLOSE -->
+<div class="fx-canvas g-red">
+ <svg class="str" style="left:0;top:0" width="1080" height="700"><path d="M760,-10 C740,140 600,250 502,340"/><path d="M760,-10 C770,140 800,300 812,412"/><path d="M760,-10 C790,100 880,190 935,237"/><path d="M760,-10 C730,200 560,420 454,519"/><path d="M760,-10 C780,240 820,480 832,592"/></svg>
+ <div class="tw" style="left:470px;top:300px;--hole:var(--red);transform:rotate(-12deg)"><span class="tag">goal</span></div>
+ <div class="tw" style="left:780px;top:394px;--hole:var(--red);transform:rotate(9deg)"><span class="tag">utm tags</span></div>
+ <div class="tw" style="left:900px;top:222px;--hole:var(--red);transform:rotate(20deg)"><span class="tag ink">taps</span></div>
+ <div class="tw" style="left:420px;top:478px;--hole:var(--red);transform:rotate(-16deg)"><span class="tag ink">ask</span></div>
+ <div class="tw" style="left:800px;top:566px;--hole:var(--red);transform:rotate(4deg)"><span class="tag">report</span></div>
+ <div class="fx-safe">
+  <p class="fx-kicker">Save this checklist</p>
+  <p class="display" style="margin-top:600px;font-size:118px">Label every click.</p>
+  <p class="title" style="margin-top:26px;font-size:46px;max-width:900px">Then move budget<br>towards what works.</p>
+  <p class="b34" style="margin-top:34px;font-size:30px;max-width:860px">Want a second pair of eyes on your tracking? Talk to Fitch Technologies.</p>
+ </div>
+ <div class="fx-foot"><img class="fx-logo" src="assets/logo-white.svg" alt="Fitch Technologies"><span style="font:700 26px/1 var(--font-sans)">fitchtechnologies.com</span></div>
+</div>
+
+<script>
+const g=document.getElementById('grid');
+for(let i=0;i<100;i++){const d=document.createElement('div');d.style.cssText='height:30px;clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 70%,0 30%);background:'+(i<7?'#da291c':'#c9c1b5');g.appendChild(d);}
+</script>
+</body></html>
