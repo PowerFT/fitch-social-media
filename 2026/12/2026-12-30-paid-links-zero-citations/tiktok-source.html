@@ -1,0 +1,188 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="project/tokens.css">
+<link rel="stylesheet" href="project/kit/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#777}
+.fx-canvas{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Montserrat,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;margin-bottom:20px}
+/* newsprint ground: paper with column rules */
+.g-news{background:
+  repeating-linear-gradient(90deg,transparent 0 179px,rgba(17,17,17,.06) 179px 181px),
+  linear-gradient(180deg,#f7f3ed,#efe9e0)}
+.g-red{background:radial-gradient(120% 80% at 20% 0%,#e8382b,#b81f14);color:#fff}
+.mast{position:absolute;left:90px;right:90px;top:228px;display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;border-bottom:4px solid #111;font:600 26px/1 "IBM Plex Mono",monospace;letter-spacing:.06em}
+.mast .tag{background:#111;color:#fff;padding:10px 14px;border-radius:6px}
+.mast .n{color:var(--muted)}
+.h{position:absolute;left:90px;right:90px;font:900 88px/.98 Montserrat;letter-spacing:-.035em}
+.h .r{color:var(--red)}
+.dek{position:absolute;left:90px;right:90px;font:500 36px/1.36 Montserrat;color:#2a2a2a}
+.dek b{font-weight:800;color:#111}
+.src{position:absolute;left:90px;right:90px;top:1490px;font:500 23px/1.35 "IBM Plex Mono",monospace;color:var(--muted)}
+.foot{position:absolute;left:90px;right:90px;top:1460px;display:flex;justify-content:space-between;align-items:center}
+.foot img{height:54px}
+.note{position:absolute;font:700 58px/1 Caveat;color:var(--red);transform:rotate(-4deg);white-space:nowrap}
+/* chip grid */
+.grid{position:absolute;left:90px;top:620px;width:900px;display:grid;grid-template-columns:repeat(14,1fr);gap:10px}
+.chip{height:66px;border-radius:12px;background:#e2dcd2;position:relative;display:flex;align-items:center;justify-content:center}
+.chip svg{width:30px;height:30px;opacity:.45}
+.chip.on{background:var(--red)}
+.chip.on svg{opacity:1}
+.legend{position:absolute;left:90px;right:90px;top:1220px;display:flex;gap:40px;font:700 30px/1.2 Montserrat}
+.legend span{display:flex;align-items:center;gap:14px}
+.legend i{width:34px;height:34px;border-radius:9px;display:block}
+/* bars */
+.bars{position:absolute;left:90px;right:90px;top:820px;display:flex;flex-direction:column;gap:46px}
+.brow .lab{display:flex;justify-content:space-between;font:800 38px/1 Montserrat;margin-bottom:16px}
+.brow .lab em{font-style:normal;font:700 38px/1 "IBM Plex Mono",monospace}
+.track{height:64px;border-radius:14px;background:#e2dcd2;overflow:hidden}
+.fill{height:100%;background:#111;border-radius:14px}
+.fill.red{background:var(--red)}
+/* big step numeral */
+.num{position:absolute;right:80px;top:300px;font:900 300px/1 Montserrat;color:#f1c9c3;letter-spacing:-.06em}
+.card{position:absolute;left:90px;right:90px;background:#fff;border-radius:30px;box-shadow:0 2px 0 #e6ddd2,0 40px 70px -26px rgba(17,17,17,.3);padding:40px;overflow:hidden}
+.statline{position:absolute;left:90px;right:90px;display:flex;gap:24px;align-items:flex-start}
+.statline .big{font:900 76px/1 Montserrat;color:var(--red);letter-spacing:-.03em;white-space:nowrap}
+.statline .txt{font:600 30px/1.3 Montserrat;color:#222;padding-top:6px}
+/* article */
+.kick{font:600 22px/1 "IBM Plex Mono",monospace;color:var(--red);letter-spacing:.08em;margin-bottom:18px}
+.art h3{font:800 44px/1.12 Montserrat;margin-bottom:22px}
+.byl{font:500 22px/1 "IBM Plex Mono",monospace;color:var(--muted);margin-bottom:26px}
+.toc{border-top:2px solid #eee}
+.toc div{display:flex;gap:18px;align-items:center;padding:18px 0;border-bottom:2px solid #eee;font:600 30px/1.2 Montserrat}
+.toc b{font:700 24px/1 "IBM Plex Mono",monospace;color:var(--red);width:40px}
+/* accordion */
+.acc div{border:3px solid #111;border-radius:18px;padding:22px 26px;margin-bottom:16px;font:700 31px/1.25 Montserrat;display:flex;justify-content:space-between;gap:20px}
+.acc div span{font:800 34px/1 Montserrat;color:var(--red)}
+.acc div.open{background:#111;color:#fff;flex-direction:column}
+.acc div.open p{font:500 27px/1.4 Montserrat;color:#ddd}
+.acc .top{display:flex;justify-content:space-between}
+/* browser hero */
+.bar{display:flex;gap:10px;align-items:center;margin:-40px -40px 30px;padding:22px 30px;background:#f1efec}
+.bar i{width:18px;height:18px;border-radius:50%;background:#d7d2cb;display:block}
+.bar .url{margin-left:16px;flex:1;height:36px;border-radius:18px;background:#fff;font:500 20px/36px "IBM Plex Mono",monospace;color:var(--muted);padding-left:18px}
+.brand{font:900 40px/1 Montserrat;letter-spacing:-.03em;margin-bottom:34px}
+.brand b{color:var(--red)}
+.hero h3{font:900 58px/1.02 Montserrat;letter-spacing:-.03em;margin-bottom:20px}
+.hero p{font:500 28px/1.4 Montserrat;color:#444;margin-bottom:26px}
+.hero .btn{display:inline-block;background:var(--red);color:#fff;font:800 28px/1 Montserrat;padding:22px 30px;border-radius:14px}
+.mark{background:linear-gradient(transparent 58%,#f8c9c3 58%)}
+.tg{display:inline-block;vertical-align:middle;font:700 22px/1 "IBM Plex Mono",monospace;background:var(--red);color:#fff;padding:9px 12px;border-radius:8px;letter-spacing:.06em;margin-right:10px}
+.tgs{margin-bottom:14px}
+.pin{position:absolute;font:700 22px/1 "IBM Plex Mono",monospace;background:var(--red);color:#fff;padding:10px 14px;border-radius:8px;letter-spacing:.06em}
+/* table */
+table{width:100%;border-collapse:collapse;font:600 27px/1.25 Montserrat}
+th{font:700 22px/1 "IBM Plex Mono",monospace;text-align:left;color:var(--muted);padding:0 12px 18px;letter-spacing:.06em}
+td{padding:22px 12px;border-top:2px solid #eee;vertical-align:top}
+th.lim,td.lim{background:#fdeeec;color:var(--red-deep)}
+.faq{margin-top:26px;display:flex;gap:14px;flex-wrap:wrap}
+.faq span{font:600 24px/1 "IBM Plex Mono",monospace;background:#f1efec;padding:14px 16px;border-radius:10px}
+/* close */
+.stamp{position:absolute;left:90px;right:90px;top:560px;font:900 112px/.96 Montserrat;letter-spacing:-.04em}
+.pill{position:absolute;left:90px;top:1300px;background:#fff;color:var(--red);font:800 40px/1 Montserrat;padding:26px 36px;border-radius:999px}
+</style></head><body>
+
+<!-- 1 cover -->
+<section class="fx-canvas g-news">
+  <div class="mast"><span class="tag">AI SEARCH</span><span class="n">THE LINK LEDGER</span></div>
+  <div class="h" style="top:300px">Paid links: <span class="r">87 of 98</span> sites got zero AI citations</div>
+  <div class="grid" id="grid"></div>
+  <div class="legend" style="top:1190px"><span><i style="background:#e2dcd2"></i>0 citations</span><span><i style="background:var(--red)"></i>cited at least once</span></div>
+  <div class="note" style="left:560px;top:1270px">so what gets cited?</div>
+  <div class="src" style="top:1380px">Source: chatsights, "We Analyzed 53,002 AI Citations Across 6 Engines", 29 Dec 2026. Paid guest-post, profile and Web 2.0 domains.</div>
+</section>
+
+<!-- 2 data -->
+<section class="fx-canvas g-news">
+  <div class="mast"><span class="tag">THE DATA</span><span class="n">02 / 07</span></div>
+  <div class="h" style="top:300px">AI engines quote <span class="r">guides</span>, not shop windows</div>
+  <div class="dek" style="top:620px">Where Perplexity's citations to brand websites went, in a study of <b>53,002 AI citations</b>:</div>
+  <div class="bars" style="top:800px">
+    <div class="brow"><div class="lab">Editorial guides <em>86.6%</em></div><div class="track"><div class="fill red" style="width:86.6%"></div></div></div>
+    <div class="brow"><div class="lab">Q&amp;A hubs <em>7.8%</em></div><div class="track"><div class="fill" style="width:7.8%"></div></div></div>
+    <div class="brow"><div class="lab">Product and category pages <em>0.0%</em></div><div class="track"><div class="fill" style="width:0.4%"></div></div></div>
+  </div>
+  <div class="src" style="top:1400px">Source: chatsights, 29 Dec 2026. Live answer captures across ChatGPT, Gemini, Perplexity, Grok, Google AI Mode and AI Overviews; commercial markets.</div>
+</section>
+
+<!-- 3 guides -->
+<section class="fx-canvas g-news">
+  <div class="mast"><span class="tag">MOVE 1</span><span class="n">03 / 07</span></div>
+  <div class="num">1</div>
+  <div class="h" style="top:330px;right:330px;font-size:76px">Write guides that answer buying questions</div>
+  <div class="card art" style="top:690px">
+    <div class="kick">BUYER'S GUIDE</div>
+    <h3>How to choose a clinic booking system in the UAE</h3>
+    <div class="byl">yourbrand. · 8 min read · updated monthly</div>
+    <div class="toc">
+      <div><b>01</b>What to check before you buy</div>
+      <div><b>02</b>Questions to ask each provider</div>
+      <div><b>03</b>Side-by-side comparison</div>
+    </div>
+  </div>
+  <div class="statline" style="top:1320px"><div class="big">86.6%</div><div class="txt">of Perplexity's citations to brand sites went to editorial guides (chatsights, Dec 2026)</div></div>
+</section>
+
+<!-- 4 Q&A hub -->
+<section class="fx-canvas g-news">
+  <div class="mast"><span class="tag">MOVE 2</span><span class="n">04 / 07</span></div>
+  <div class="num">2</div>
+  <div class="h" style="top:330px;right:330px;font-size:76px">Build a Q&amp;A hub from real customer questions</div>
+  <div class="card acc" style="top:670px">
+    <div class="open"><div class="top">Do you work with clinics outside Dubai?<span>−</span></div><p>Yes. We support clinics across the UAE, with on-site visits in Dubai and Sharjah.</p></div>
+    <div>Can patients book in Arabic?<span>+</span></div>
+    <div>How do reminders work?<span>+</span></div>
+    <div>Can we move our old records?<span>+</span></div>
+  </div>
+  <div class="statline" style="top:1410px"><div class="big">2.3x</div><div class="txt">the citations of main blogs in Gemini, Grok and Perplexity (chatsights, Dec 2026)</div></div>
+</section>
+
+<!-- 5 homepage -->
+<section class="fx-canvas g-news">
+  <div class="mast"><span class="tag">MOVE 3</span><span class="n">05 / 07</span></div>
+  <div class="num">3</div>
+  <div class="h" style="top:330px;right:330px;font-size:76px">Say who, what and where on your homepage</div>
+  <div class="card hero" style="top:700px">
+    <div class="bar"><i></i><i></i><i></i><div class="url">yourbrand.ae</div></div>
+    <div class="brand">yourbrand<b>.</b> <span class="tg">WHO</span></div>
+    <div class="tgs"><span class="tg">WHAT</span><span class="tg">WHERE</span></div><h3><span class="mark">Physiotherapy clinic</span> in <span class="mark">Dubai Marina</span></h3>
+    <p>Sports injury and back pain treatment for adults, six days a week.</p>
+    <span class="btn">Book an assessment</span>
+  </div>
+    <div class="statline" style="top:1330px"><div class="big">100%</div><div class="txt">of Google AI Mode's links to brand sites pointed at the homepage (chatsights, Dec 2026)</div></div>
+</section>
+
+<!-- 6 service pages -->
+<section class="fx-canvas g-news">
+  <div class="mast"><span class="tag">MOVE 4</span><span class="n">06 / 07</span></div>
+  <div class="num">4</div>
+  <div class="h" style="top:330px;right:330px;font-size:76px">Give service pages a table and FAQs</div>
+  <div class="card" style="top:700px">
+    <table>
+      <tr><th>OPTION</th><th>BEST FOR</th><th class="lim">LIMITS</th></tr>
+      <tr><td>Starter site</td><td>New clinics</td><td class="lim">No online booking</td></tr>
+      <tr><td>Booking site</td><td>Busy clinics</td><td class="lim">Needs a CRM</td></tr>
+      <tr><td>Custom portal</td><td>Groups</td><td class="lim">Longer build</td></tr>
+    </table>
+    <div class="faq"><span>FAQ: Who is it for?</span><span>FAQ: What is included?</span></div>
+  </div>
+  <div class="statline" style="top:1330px"><div class="big">22.5%</div><div class="txt">of ChatGPT's citations to brand sites went to product or category pages (chatsights, Dec 2026)</div></div>
+</section>
+
+<!-- 7 close -->
+<section class="fx-canvas g-red">
+  <div class="mast" style="border-color:#fff"><span class="tag" style="background:#fff;color:var(--red)">TAKEAWAY</span><span class="n" style="color:#ffd9d4">07 / 07</span></div>
+  <div class="h" style="top:300px;color:#fff;font:600 40px/1.3 Montserrat;letter-spacing:0">Stop paying for links on sites nobody reads.</div>
+  <div class="stamp">Earn citations with answers, not paid links.</div>
+  <div class="pill">fitchtechnologies.com</div>
+  <img src="assets/logo-white.svg" style="position:absolute;left:90px;top:1460px;height:70px">
+</section>
+
+<script>
+const g=document.getElementById('grid');
+const link='<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
+const linkW=link.replace('#111','#fff');
+const on=new Set([5,18,27,33,44,52,61,70,79,88,95]);
+for(let i=0;i<98;i++){const d=document.createElement('div');d.className='chip'+(on.has(i)?' on':'');d.innerHTML=on.has(i)?linkW:link;g.appendChild(d);}
+</script>
+</body></html>
